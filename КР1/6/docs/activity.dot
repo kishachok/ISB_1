@@ -1,0 +1,39 @@
+digraph Scheme {
+graph [bgcolor="white", rankdir=TB, nodesep=0.16, ranksep=0.23, pad=0.1];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#35618b", fontcolor="#123653", fillcolor="#eef6fc", margin="0.11,0.07"];
+edge [fontname="Arial", fontsize=13, color="#3f617a", arrowsize=0.7];
+
+n0 [label="Начало" shape=oval fillcolor="#d9efe8"];
+ne [label="Конец" shape=oval fillcolor="#d9efe8"];
+n1 [label="Проверить сумму ≥ 0,\nриск и логические поля" ];
+n2 [label="Данные верны?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n3 [label="Ошибка ввода" fillcolor="#ffebe4" color="#a7492f"];
+n4 [label="Личные\nданные?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n5 [label="SECURITY_\nREVIEW" ];
+n6 [label="Риск HIGH?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n7 [label="DIRECTOR_\nREVIEW" ];
+n8 [label="Сумма\n≥ 500 000?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n9 [label="FINANCE_\nREVIEW" ];
+n10 [label="Срочно и сумма\n< 325 000?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n11 [label="FAST_TRACK" ];
+n12 [label="STANDARD" ];
+n0 -> n1 [label=""];
+n1 -> n2 [label=""];
+n2 -> n4 [label="да"];
+n2 -> n3 [label="нет"];
+n3 -> ne [label=""];
+n4 -> n5 [label="да"];
+n5 -> ne [label=""];
+n4 -> n6 [label="нет"];
+n6 -> n7 [label="да"];
+n7 -> ne [label=""];
+n6 -> n8 [label="нет"];
+n8 -> n9 [label="да"];
+n9 -> ne [label=""];
+n8 -> n10 [label="нет"];
+n10 -> n11 [label="да"];
+n11 -> ne [label=""];
+n10 -> n12 [label="нет"];
+n12 -> ne [label=""];
+n2 -> n4 -> n6 -> n8 -> n10 -> n12 [style=invis weight=100];
+}

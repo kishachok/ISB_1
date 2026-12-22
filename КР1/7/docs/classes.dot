@@ -1,0 +1,18 @@
+digraph Scheme {
+graph [bgcolor="white", rankdir=TB, nodesep=0.16, ranksep=0.23, pad=0.1];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#35618b", fontcolor="#123653", fillcolor="#eef6fc", margin="0.11,0.07"];
+edge [fontname="Arial", fontsize=13, color="#3f617a", arrowsize=0.7];
+
+node [shape=record style=filled];
+n0 [label="{OrderService|+ createOrder()}"];
+n1 [label="{Order|− items, status|+ addProduct()\n+ removeProduct()\n+ total(), confirm()\n+ getItems(), getStatus()}"];
+n2 [label="{Employee|id, fullName}"];
+n3 [label="{OrderItem|− quantity\nMERGE_LIMIT = 35|+ increase()\n+ getLineTotal()}"];
+n4 [label="{Product|− id, name, price|+ getPrice()}"];
+n5 [label="{OrderStatus|DRAFT\nCONFIRMED}"];
+n0 -> n1 [style=dashed arrowhead=vee label=""];
+n1 -> n2 [arrowhead=none label="1"];
+n1 -> n3 [dir=back arrowtail=diamond label="0..*"];
+n3 -> n4 [arrowhead=none label="1"];
+n1 -> n5 [arrowhead=none label="1"];
+}

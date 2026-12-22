@@ -1,0 +1,13 @@
+PASS  Пустой код
+PASS  Конец раньше начала
+PASS  36 суток
+PASS  35 суток допустимы
+PASS  Одобрение черновика
+PASS  Завершение в день окончания
+PASS  Следующий день → COMPLETED
+PASS  Отмена завершённой
+PASS  Причина из 9 символов
+PASS  10 символов → REJECTED
+PASS  Отмена из DRAFT
+PASS  Отмена из SUBMITTED
+PASS  Отмена из APPROVED

@@ -1,0 +1,27 @@
+digraph Scheme {
+graph [bgcolor="white", rankdir=TB, nodesep=0.16, ranksep=0.23, pad=0.1];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#35618b", fontcolor="#123653", fillcolor="#eef6fc", margin="0.11,0.07"];
+edge [fontname="Arial", fontsize=13, color="#3f617a", arrowsize=0.7];
+
+n0 [label="Начало" shape=oval fillcolor="#d9efe8"];
+ne [label="Конец" shape=oval fillcolor="#d9efe8"];
+n1 [label="Разделить строку\nс сохранением пустых полей" ];
+n2 [label="Пять полей?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n3 [label="Убрать пробелы,\nпрочитать целые часы" ];
+n4 [label="Каждое\nот 0 до 16?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n5 [label="Сложить часы, разделить\nсумму на 5.0 для среднего" ];
+n6 [label="Сосчитать дни свыше 8 ч" ];
+n7 [label="Вывести показатели и\nmax(0, сумма − 35) часов" ];
+n8 [label="Ошибка с указанием\nпозиции" fillcolor="#ffebe4" color="#a7492f"];
+n0 -> n1 [label=""];
+n1 -> n2 [label=""];
+n2 -> n3 [label="да"];
+n3 -> n4 [label=""];
+n2 -> n8 [label="нет"];
+n8 -> ne [label=""];
+n4 -> n5 [label="да"];
+n5 -> n6 [label=""];
+n6 -> n7 [label=""];
+n7 -> ne [label=""];
+n4 -> n8 [label="нет"];
+}

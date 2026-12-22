@@ -1,0 +1,33 @@
+digraph Scheme {
+graph [bgcolor="white", rankdir=TB, nodesep=0.16, ranksep=0.23, pad=0.1];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#35618b", fontcolor="#123653", fillcolor="#eef6fc", margin="0.11,0.07"];
+edge [fontname="Arial", fontsize=13, color="#3f617a", arrowsize=0.7];
+
+n0 [label="Начало" shape=oval fillcolor="#d9efe8"];
+ne [label="Конец" shape=oval fillcolor="#d9efe8"];
+n1 [label="Ввод q, цены и скидки" ];
+n2 [label="q от 1 до 10 000, цена > 0\nдо 5 млн, скидка 0–30 %" ];
+n3 [label="В пределах\nнормы?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n4 [label="База = q × цена" ];
+n5 [label="Нетто = база × (1 − скидка ÷ 100)" ];
+n6 [label="НДС = нетто × 20 %" ];
+n7 [label="Нетто ниже\n35 000 руб.?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n8 [label="Сбор 500 руб." ];
+n9 [label="Сбор 0 руб." ];
+n10 [label="Вывести нетто + НДС + сбор\nс точностью до копейки" ];
+n11 [label="Ошибка ввода" fillcolor="#ffebe4" color="#a7492f"];
+n0 -> n1 [label=""];
+n1 -> n2 [label=""];
+n2 -> n3 [label=""];
+n3 -> n4 [label="да"];
+n4 -> n5 [label=""];
+n5 -> n6 [label=""];
+n6 -> n7 [label=""];
+n3 -> n11 [label="нет"];
+n11 -> ne [label=""];
+n7 -> n8 [label="да"];
+n8 -> n10 [label=""];
+n10 -> ne [label=""];
+n7 -> n9 [label="нет"];
+n9 -> n10 [label=""];
+}
